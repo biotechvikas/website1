@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Vikas Sharma | Professor of Biotechnology & Biosciences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a3a2a;
+    --moss: #2d5a3d;
+    --sage: #4a7c5f;
+    --mint: #7eb89a;
+    --cream: #f5f0e8;
+    --parchment: #ede5d0;
+    --gold: #c8a84b;
+    --gold-light: #e8c97a;
+    --charcoal: #1c1c1c;
+    --text: #2a2a2a;
+    --muted: #6b6b6b;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,58,42,0.97);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 64px;
+    border-bottom: 1px solid rgba(200,168,75,0.25);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--gold); letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(245,240,232,0.75); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--forest);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 8vw 0;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 70% 80% at 80% 40%, rgba(78,140,100,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 60% at 10% 80%, rgba(200,168,75,0.08) 0%, transparent 50%);
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(200,168,75,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,168,75,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-text { position: relative; z-index: 2; }
+  .hero-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid var(--gold);
+    padding: 4px 12px; border-radius: 2px;
+    margin-bottom: 1.8rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.08; color: var(--cream);
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-name span { color: var(--gold); font-style: italic; }
+  .hero-title {
+    font-size: 1.05rem; color: var(--mint); font-weight: 300;
+    margin-bottom: 1.5rem; letter-spacing: 0.02em;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-inst {
+    font-size: 0.9rem; color: rgba(245,240,232,0.55);
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .hero-stats {
+    display: flex; gap: 2.5rem;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--gold); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(245,240,232,0.45); margin-top: 4px;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--forest);
+    padding: 12px 28px; border-radius: 3px;
+    font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 500; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1px solid rgba(245,240,232,0.3); color: var(--cream);
+    padding: 12px 28px; border-radius: 3px;
+    font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-photo-col {
+    position: relative; z-index: 2;
+    display: flex; justify-content: flex-end; align-items: center;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-photo-frame {
+    position: relative;
+    width: min(320px, 40vw);
+  }
+  .hero-photo-frame::before {
+    content: '';
+    position: absolute; inset: -12px; z-index: -1;
+    border: 1px solid rgba(200,168,75,0.3);
+    border-radius: 4px;
+  }
+  .hero-photo-frame::after {
+    content: '';
+    position: absolute; bottom: -20px; right: -20px; z-index: -2;
+    width: 100%; height: 100%;
+    background: rgba(200,168,75,0.08);
+    border-radius: 4px;
+  }
+  .hero-photo {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover;
+    border-radius: 3px;
+    background: var(--moss);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; color: var(--sage);
+  }
+  .photo-placeholder {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--moss) 0%, var(--forest) 100%);
+    border-radius: 3px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1rem;
+  }
+  .photo-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; color: var(--gold); opacity: 0.8;
+  }
+  .photo-name-sm { font-size: 0.75rem; color: var(--mint); letter-spacing: 0.08em; }
+
+  /* ── PROFILE LINKS ── */
+  .profile-links-bar {
+    background: var(--parchment);
+    border-bottom: 2px solid var(--sage);
+    display: flex; justify-content: center; gap: 0; flex-wrap: wrap;
+  }
+  .profile-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 18px 32px;
+    text-decoration: none; color: var(--forest);
+    font-size: 0.82rem; letter-spacing: 0.05em; font-weight: 500;
+    border-right: 1px solid rgba(74,124,95,0.2);
+    transition: background 0.2s, color 0.2s;
+  }
+  .profile-link:last-child { border-right: none; }
+  .profile-link:hover { background: var(--sage); color: var(--white); }
+  .profile-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* ── SECTIONS ── */
+  section { padding: 90px 8vw; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 0.5rem;
+  }
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem); color: var(--forest);
+    line-height: 1.15; margin-bottom: 3rem;
+  }
+  .section-heading em { color: var(--sage); font-style: italic; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: start; }
+  .about-sidebar {}
+  .info-card {
+    background: var(--white);
+    border: 1px solid rgba(74,124,95,0.15);
+    border-radius: 6px; padding: 2rem;
+    box-shadow: 0 2px 20px rgba(26,58,42,0.05);
+  }
+  .info-row { display: flex; justify-content: space-between; align-items: baseline;
+    padding: 10px 0; border-bottom: 1px solid rgba(74,124,95,0.1); }
+  .info-row:last-child { border-bottom: none; }
+  .info-key { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .info-val { font-size: 0.88rem; color: var(--forest); font-weight: 500; text-align: right; max-width: 60%; }
+  .about-content {}
+  .about-lead {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--forest); line-height: 1.65;
+    margin-bottom: 1.5rem; font-style: italic;
+  }
+  .about-body { font-size: 0.95rem; color: var(--muted); line-height: 1.9; }
+  .about-body p { margin-bottom: 1.2rem; }
+
+  .interest-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+  .chip {
+    background: rgba(74,124,95,0.1); color: var(--moss);
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 0.78rem; letter-spacing: 0.04em;
+    border: 1px solid rgba(74,124,95,0.2);
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--forest); }
+  #education .section-label { color: var(--mint); }
+  #education .section-heading { color: var(--cream); }
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .edu-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(200,168,75,0.2);
+    border-radius: 6px; padding: 1.8rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .edu-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: var(--gold); transform: scaleX(0);
+    transform-origin: left; transition: transform 0.3s;
+  }
+  .edu-card:hover { transform: translateY(-3px); border-color: rgba(200,168,75,0.4); }
+  .edu-card:hover::before { transform: scaleX(1); }
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--gold); letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+  }
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; color: var(--cream); margin-bottom: 0.4rem;
+  }
+  .edu-field { font-size: 0.82rem; color: var(--mint); margin-bottom: 0.8rem; }
+  .edu-uni { font-size: 0.8rem; color: rgba(245,240,232,0.45); }
+  .edu-score {
+    margin-top: 1rem; display: inline-block;
+    background: rgba(200,168,75,0.15); color: var(--gold);
+    padding: 4px 10px; border-radius: 3px;
+    font-family: 'DM Mono', monospace; font-size: 0.72rem;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--parchment); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+    width: 2px; background: linear-gradient(to bottom, var(--sage), var(--mint));
+  }
+  .timeline-item { position: relative; padding: 0 0 2.5rem 2rem; }
+  .timeline-dot {
+    position: absolute; left: -2.4rem; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--sage); border: 2px solid var(--parchment);
+    box-shadow: 0 0 0 3px rgba(74,124,95,0.2);
+  }
+  .timeline-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--sage); letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+  .timeline-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--forest); margin-bottom: 0.3rem;
+  }
+  .timeline-org { font-size: 0.88rem; color: var(--muted); }
+
+  /* ── RESEARCH ── */
+  #research { background: var(--cream); }
+  .research-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+  .research-card {
+    background: var(--white);
+    border-radius: 8px; padding: 2rem;
+    border: 1px solid rgba(74,124,95,0.12);
+    box-shadow: 0 4px 24px rgba(26,58,42,0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .research-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,58,42,0.12); }
+  .research-icon {
+    font-size: 2.2rem; margin-bottom: 1.2rem;
+  }
+  .research-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--forest); margin-bottom: 0.8rem;
+  }
+  .research-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.75; }
+
+  /* ── PUBLICATIONS ── */
+  #publications { background: var(--forest); }
+  #publications .section-label { color: var(--mint); }
+  #publications .section-heading { color: var(--cream); }
+  .pub-filter { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .pub-btn {
+    padding: 7px 18px; border-radius: 3px;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; border: 1px solid rgba(200,168,75,0.3);
+    background: transparent; color: rgba(245,240,232,0.6);
+    transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .pub-btn.active, .pub-btn:hover { background: var(--gold); color: var(--forest); border-color: var(--gold); }
+  .pub-list { display: flex; flex-direction: column; gap: 1rem; }
+  .pub-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(200,168,75,0.12);
+    border-radius: 5px; padding: 1.5rem;
+    transition: border-color 0.2s, background 0.2s;
+    display: none;
+  }
+  .pub-item.show { display: block; }
+  .pub-item:hover { border-color: rgba(200,168,75,0.3); background: rgba(255,255,255,0.07); }
+  .pub-year-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--gold); letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+  .pub-title { font-size: 0.92rem; color: var(--cream); line-height: 1.6; margin-bottom: 0.5rem; }
+  .pub-journal { font-size: 0.8rem; color: var(--mint); font-style: italic; }
+
+  /* ── PATENTS ── */
+  #patents { background: var(--parchment); }
+  .patent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .patent-card {
+    background: var(--white); border-radius: 6px; padding: 1.8rem;
+    border-left: 4px solid var(--sage);
+    box-shadow: 0 2px 12px rgba(26,58,42,0.06);
+  }
+  .patent-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 0.8rem;
+  }
+  .patent-title { font-size: 0.92rem; color: var(--forest); line-height: 1.65; }
+  .patent-status {
+    display: inline-block; margin-top: 1rem;
+    background: rgba(74,124,95,0.1); color: var(--moss);
+    padding: 3px 10px; border-radius: 3px; font-size: 0.72rem;
+  }
+
+  /* ── BOOK CHAPTERS ── */
+  #books { background: var(--cream); }
+  .book-list { display: flex; flex-direction: column; gap: 1.2rem; }
+  .book-item {
+    background: var(--white); border-radius: 6px; padding: 1.5rem 1.8rem;
+    border: 1px solid rgba(74,124,95,0.12);
+    display: flex; gap: 1.5rem; align-items: flex-start;
+  }
+  .book-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--sage); opacity: 0.5;
+    flex-shrink: 0; line-height: 1; margin-top: 4px;
+  }
+  .book-body {}
+  .book-title { font-size: 0.92rem; color: var(--forest); line-height: 1.6; margin-bottom: 0.4rem; }
+  .book-publisher { font-size: 0.8rem; color: var(--muted); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--forest); }
+  #contact .section-label { color: var(--mint); }
+  #contact .section-heading { color: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 8px;
+    background: rgba(200,168,75,0.15); border: 1px solid rgba(200,168,75,0.25);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 1.1rem;
+  }
+  .contact-detail {}
+  .contact-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mint); margin-bottom: 0.3rem; }
+  .contact-value { font-size: 0.9rem; color: var(--cream); }
+  .contact-value a { color: var(--gold); text-decoration: none; }
+  .contact-value a:hover { text-decoration: underline; }
+
+  .collab-box {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(200,168,75,0.2);
+    border-radius: 8px; padding: 2rem;
+  }
+  .collab-box h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--cream); font-size: 1.2rem; margin-bottom: 1rem;
+  }
+  .collab-box p { font-size: 0.88rem; color: rgba(245,240,232,0.6); line-height: 1.75; margin-bottom: 1.5rem; }
+  .collab-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .collab-tag {
+    background: rgba(74,124,95,0.25); color: var(--mint);
+    padding: 5px 12px; border-radius: 3px;
+    font-size: 0.76rem; letter-spacing: 0.06em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #111d16;
+    padding: 2rem 8vw;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(200,168,75,0.15);
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-text { font-size: 0.8rem; color: rgba(245,240,232,0.35); }
+  .footer-text a { color: var(--gold); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; padding-top: 100px; text-align: center; }
+    .hero-photo-col { justify-content: center; margin-top: 3rem; }
+    .hero-stats { justify-content: center; }
+    .hero-btns { justify-content: center; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Dr. Vikas Sharma</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#patents">Patents</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-text">
+    <span class="hero-tag">Biotechnology &amp; Biosciences · LPU Jalandhar</span>
+    <h1 class="hero-name">Dr. <span>Vikas</span><br>Sharma</h1>
+    <p class="hero-title">Professor · Plant Biotechnologist · Researcher</p>
+    <p class="hero-inst">Lovely Professional University, Jalandhar, Punjab, India</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">14+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Publications</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Patents</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5</div>
+        <div class="stat-label">PhD Scholars</div>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="#publications" class="btn-primary">View Publications</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-photo-col">
+    <div class="hero-photo-frame">
+      <div class="photo-placeholder">
+        <div class="photo-initials">VS</div>
+        <div class="photo-name-sm">Dr. Vikas Sharma</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE LINKS BAR -->
+<div class="profile-links-bar">
+  <a href="https://www.linkedin.com/in/dr-vikas-sharma-02855121/" target="_blank" rel="noopener" class="profile-link">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    LinkedIn Profile
+  </a>
+  <a href="https://www.scopus.com/authid/detail.uri?authorId=57226656637" target="_blank" rel="noopener" class="profile-link">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+    Scopus Profile
+  </a>
+  <a href="https://scholar.google.com/citations?user=LJ-yWXgAAAAJ&hl=hi" target="_blank" rel="noopener" class="profile-link">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
+    Google Scholar
+  </a>
+  <a href="https://www.researchgate.net/profile/Vikas-Sharma" target="_blank" rel="noopener" class="profile-link">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a12.085 12.085 0 0 0-.351 1.907 3.86 3.86 0 0 1-.077.507c-.05.235-.093.356-.124.397-.03.04-.07.051-.12.04-.047-.013-.087-.066-.12-.165a3.61 3.61 0 0 0-.15-.43c-.082-.18-.167-.326-.252-.44a1.82 1.82 0 0 0-.325-.328 1.527 1.527 0 0 0-.47-.208 2.24 2.24 0 0 0-.605-.073c-.39 0-.726.1-1.01.302-.283.202-.481.484-.593.844a3.757 3.757 0 0 0-.17 1.147v5.89c0 .297.085.527.255.69.17.163.4.244.688.244.29 0 .525-.082.702-.248.177-.166.266-.393.266-.683v-5.85c0-.264.047-.474.14-.63.093-.155.225-.233.393-.233.151 0 .271.069.357.208.086.14.13.328.13.563v3.45c0 .31.053.575.16.796.108.22.264.39.47.51.205.12.456.18.752.18.33 0 .597-.068.8-.206a1.2 1.2 0 0 0 .458-.59 2.44 2.44 0 0 0 .144-.886v-3.38c0-.28.05-.497.15-.654.1-.158.245-.236.436-.236.175 0 .31.07.403.208.094.14.14.334.14.58v5.825c0 .29.09.518.27.684.18.166.416.249.71.249.29 0 .522-.083.697-.249.175-.166.262-.394.262-.684V8.22c0-.555-.09-1.04-.268-1.455a2.06 2.06 0 0 0-.78-.953 2.23 2.23 0 0 0-1.223-.337c-.47 0-.874.098-1.21.295a2.24 2.24 0 0 0-.794.81 5.03 5.03 0 0 0-.188-.55 2.097 2.097 0 0 0-.335-.555 1.747 1.747 0 0 0-.506-.395 1.52 1.52 0 0 0-.667-.147c-.418 0-.77.1-1.057.3a2.04 2.04 0 0 0-.657.797 2.88 2.88 0 0 0-.218 1.126v5.934c0 .29.088.518.263.684.175.166.41.249.703.249.293 0 .528-.083.703-.249.175-.166.263-.394.263-.684V8.187c0-.248.048-.447.144-.596a.463.463 0 0 1 .414-.224c.165 0 .292.073.38.22.09.146.134.35.134.61v5.836c0 .29.088.518.263.684.175.166.41.249.703.249.293 0 .528-.083.703-.249.175-.166.263-.394.263-.684zM12 2c5.523 0 10 4.477 10 10S17.523 22 12 22 2 17.523 2 12 6.477 2 12 2z"/></svg>
+    ResearchGate
+  </a>
+  <a href="mailto:vikas.25269@lpu.co.in" class="profile-link">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+    Email
+  </a>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <p class="section-label">01 — About</p>
+    <h2 class="section-heading">Research Profile &amp; <em>Areas of Expertise</em></h2>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-sidebar">
+      <div class="info-card">
+        <div class="info-row"><span class="info-key">Position</span><span class="info-val">Professor</span></div>
+        <div class="info-row"><span class="info-key">Department</span><span class="info-val">Biotechnology &amp; Biosciences</span></div>
+        <div class="info-row"><span class="info-key">University</span><span class="info-val">LPU, Jalandhar</span></div>
+        <div class="info-row"><span class="info-key">PhD</span><span class="info-val">HNB Garhwal Central University (2012)</span></div>
+        <div class="info-row"><span class="info-key">GATE Score</span><span class="info-val">94.6 Percentile (2010)</span></div>
+        <div class="info-row"><span class="info-key">Experience</span><span class="info-val">14+ Years</span></div>
+        <div class="info-row"><span class="info-key">Location</span><span class="info-val">Punjab, India</span></div>
+      </div>
+    </div>
+    <div class="about-content">
+      <p class="about-lead">"Harnessing the power of plant science to conserve biodiversity and develop sustainable biotechnological solutions for tomorrow."</p>
+      <div class="about-body">
+        <p>Dr. Vikas Sharma is a Professor in the Department of Biotechnology &amp; Biosciences at Lovely Professional University, Jalandhar. With over 14 years of combined research and teaching experience, he has established himself as a leading expert in plant biotechnology, tissue culture, and environmental biotechnology.</p>
+        <p>His doctoral research focused on the in vitro rapid mass multiplication and molecular validation of <em>Swertia chirayita</em>, a critically endangered Himalayan medicinal herb. This work laid the foundation for his sustained research into plant conservation through biotechnological interventions.</p>
+        <p>Dr. Sharma is actively involved in academic collaborations with premier national institutes including CSIR-IHBT Palampur, ICAR-NIPB New Delhi, and international partners at Konkuk University (South Korea) and Cuba Bioplantas (Cuba). He currently supervises 5 PhD scholars and has guided over 30 MSc dissertations.</p>
+      </div>
+      <div class="interest-chips">
+        <span class="chip">🌿 Plant Biotechnology</span>
+        <span class="chip">🧪 Plant Tissue Culture</span>
+        <span class="chip">🔬 Secondary Metabolites</span>
+        <span class="chip">🌱 Plant–Microbe Interactions</span>
+        <span class="chip">♻️ Environmental Biotechnology</span>
+        <span class="chip">🧬 Molecular Markers</span>
+        <span class="chip">🌍 Biodiversity Conservation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="reveal">
+    <p class="section-label">02 — Education</p>
+    <h2 class="section-heading" style="color:var(--cream)">Academic <em>Qualifications</em></h2>
+  </div>
+  <div class="edu-grid reveal">
+    <div class="edu-card">
+      <div class="edu-year">2012</div>
+      <div class="edu-degree">Ph.D. Biotechnology</div>
+      <div class="edu-field">In Vitro Rapid Mass Multiplication &amp; Molecular Validation of <em>Swertia chirayita</em></div>
+      <div class="edu-uni">HNB Garhwal Central University, Uttarakhand</div>
+      <span class="edu-score">Awarded</span>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">2007</div>
+      <div class="edu-degree">M.Sc. Biotechnology</div>
+      <div class="edu-field">Biotechnology</div>
+      <div class="edu-uni">HNB Garhwal University, Uttarakhand</div>
+      <span class="edu-score">1st Division · 76.06%</span>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">2005</div>
+      <div class="edu-degree">B.Sc.</div>
+      <div class="edu-field">Chemistry · Botany · Zoology</div>
+      <div class="edu-uni">H.P. University, Shimla</div>
+      <span class="edu-score">1st Division · 71.02%</span>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">2010</div>
+      <div class="edu-degree">GATE</div>
+      <div class="edu-field">Biotechnology</div>
+      <div class="edu-uni">Graduate Aptitude Test in Engineering</div>
+      <span class="edu-score">94.6 Percentile</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="reveal">
+    <p class="section-label">03 — Experience</p>
+    <h2 class="section-heading">Professional <em>Journey</em></h2>
+  </div>
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Jan 2023 – Present</div>
+      <div class="timeline-role">Professor, Biotechnology &amp; Biosciences</div>
+      <div class="timeline-org">Lovely Professional University, Jalandhar, Punjab</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Apr 2021 – Jan 2023</div>
+      <div class="timeline-role">Associate Professor, Molecular Biology &amp; Genetic Engineering</div>
+      <div class="timeline-org">Lovely Professional University, Jalandhar, Punjab</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Aug 2019 – Mar 2021</div>
+      <div class="timeline-role">Assistant Professor, Biotechnology</div>
+      <div class="timeline-org">DAV University, Jalandhar, Punjab</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Sep 2017 – Jul 2019</div>
+      <div class="timeline-role">Assistant Professor &amp; Head, Biotechnology &amp; Microbiology</div>
+      <div class="timeline-org">Arni University, Kathgarh Indora, Himachal Pradesh</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Oct 2010 – Sep 2017</div>
+      <div class="timeline-role">Senior Research Fellow</div>
+      <div class="timeline-org">UCOST (DST) Project — In vitro mass multiplication of medicinal plants, Dehradun</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Feb 2008 – Oct 2010</div>
+      <div class="timeline-role">Junior Research Fellow</div>
+      <div class="timeline-org">UCOST (DST) Project — Germplasm conservation of medicinal plants, Dehradun</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH AREAS -->
+<section id="research">
+  <div class="reveal">
+    <p class="section-label">04 — Research</p>
+    <h2 class="section-heading">Research <em>Focus Areas</em></h2>
+  </div>
+  <div class="research-grid reveal">
+    <div class="research-card">
+      <div class="research-icon">🌿</div>
+      <h3>Plant Tissue Culture &amp; Micropropagation</h3>
+      <p>Developing efficient protocols for in vitro propagation of endangered and commercially valuable plant species including Swertia chirayita, Ocimum sanctum, Aloe vera and Eucalyptus hybrids.</p>
+    </div>
+    <div class="research-card">
+      <div class="research-icon">🧬</div>
+      <h3>Molecular Validation &amp; Genetic Fidelity</h3>
+      <p>Employing ISSR, RAPD, and PCR-based molecular markers to validate genetic fidelity of in vitro raised plants and characterize hybrid lines with precision.</p>
+    </div>
+    <div class="research-card">
+      <div class="research-icon">⚗️</div>
+      <h3>Secondary Metabolite Enhancement</h3>
+      <p>Using elicitors, precursor feeding, and biotization strategies to enhance production of valuable phytochemicals including eugenol, aloin, saponins, and stevia glycosides.</p>
+    </div>
+    <div class="research-card">
+      <div class="research-icon">🦠</div>
+      <h3>Plant–Microbe Interactions</h3>
+      <p>Investigating beneficial PGPR–plant interactions in tissue culture systems and bioremediation applications to improve sustainable agricultural practices.</p>
+    </div>
+    <div class="research-card">
+      <div class="research-icon">♻️</div>
+      <h3>Environmental Biotechnology</h3>
+      <p>Research into polyhydroxyalkanoates (PHA) production, microplastic pollution, dye decolorization, and bioremediation of heavy metal and pesticide-contaminated soils.</p>
+    </div>
+    <div class="research-card">
+      <div class="research-icon">🌍</div>
+      <h3>Ethnobotany &amp; Biodiversity Conservation</h3>
+      <p>Documenting traditional plant knowledge of Gaddi and Sippi tribes of Jammu &amp; Kashmir and developing conservation strategies for Himalayan medicinal flora.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="reveal">
+    <p class="section-label">05 — Publications</p>
+    <h2 class="section-heading" style="color:var(--cream)">Selected <em>Publications</em></h2>
+  </div>
+  <div class="reveal">
+    <div class="pub-filter">
+      <button class="pub-btn active" onclick="filterPubs('all', this)">All</button>
+      <button class="pub-btn" onclick="filterPubs('2024', this)">2024–2025</button>
+      <button class="pub-btn" onclick="filterPubs('2020', this)">2020–2023</button>
+      <button class="pub-btn" onclick="filterPubs('early', this)">Before 2020</button>
+    </div>
+    <div class="pub-list" id="pubList">
+      <!-- 2025 -->
+      <div class="pub-item show" data-era="2024">
+        <div class="pub-year-tag">2025</div>
+        <div class="pub-title">Effect of NAA and picloram on the callus induction in Aloe barbadensis. <em>Chandoliya R., Sharma S., Joshi R., Sharma V.</em></div>
+        <div class="pub-journal">Research Journal of Biotechnology, 20(3): 209–212</div>
+      </div>
+      <div class="pub-item show" data-era="2024">
+        <div class="pub-year-tag">2025</div>
+        <div class="pub-title">Plants Traditionally Used for Making Utility Products by Forest Dwelling Gaddi and Sippi Tribes in Bhaderwah Tehsil of J&amp;K, India. <em>Singh B.P., Sharma S., Sharma V. et al.</em></div>
+        <div class="pub-journal">Diversity, 17(6): 409. https://doi.org/10.3390/d17060409</div>
+      </div>
+      <!-- 2024 -->
+      <div class="pub-item show" data-era="2024">
+        <div class="pub-year-tag">2024</div>
+        <div class="pub-title">Investigating chemical pre-treatment methods: Valorization of wheat straw for PHA production with novel isolate Bacillus paranthracis RSKS-3. <em>Sachan R.S.K., Devgon I., Sharma V. et al.</em></div>
+        <div class="pub-journal">Heliyon</div>
+      </div>
+      <div class="pub-item show" data-era="2024">
+        <div class="pub-year-tag">2024</div>
+        <div class="pub-title">Nanotechnology for Healthcare: Plant-Derived Nanoparticles in Disease Treatment and Regenerative Medicine. <em>Karnwal A., Sharma V., Sivanesan I. et al.</em></div>
+        <div class="pub-journal">Pharmaceuticals, 17(12):1711. https://doi.org/10.3390/ph17121711</div>
+      </div>
+      <div class="pub-item show" data-era="2024">
+        <div class="pub-year-tag">2024</div>
+        <div class="pub-title">Titanium Dioxide Nanoparticle: A Comprehensive Review on Synthesis, Applications and Toxicity. <em>Chandoliya R., Sharma S., Sharma V. et al.</em></div>
+        <div class="pub-journal">Plants, 13(21): 2964. https://doi.org/10.3390/plants13212964</div>
+      </div>
+      <div class="pub-item show" data-era="2024">
+        <div class="pub-year-tag">2024</div>
+        <div class="pub-title">PGPR-Enabled bioremediation of pesticide and heavy metal-contaminated soil: A review. <em>Sharma I., Sharma S., Sharma V. et al.</em></div>
+        <div class="pub-journal">Chemosphere, Volume 362: 142678</div>
+      </div>
+      <div class="pub-item show" data-era="2024">
+        <div class="pub-year-tag">2024</div>
+        <div class="pub-title">Eco-friendly approaches to phytochemical production: elicitation and beyond. <em>Jalota K., Sharma V. et al.</em></div>
+        <div class="pub-journal">Natural Products and Bioprospecting, 14(1): 5</div>
+      </div>
+      <!-- 2023 -->
+      <div class="pub-item show" data-era="2020">
+        <div class="pub-year-tag">2023</div>
+        <div class="pub-title">A Comprehensive Review Uncovering the Challenges and Advancements in the In Vitro Propagation of Eucalyptus Plantations. <em>Sharma V., Ankita, Karnwal A. et al.</em></div>
+        <div class="pub-journal">Plants, 12(17): 3018</div>
+      </div>
+      <div class="pub-item show" data-era="2020">
+        <div class="pub-year-tag">2023</div>
+        <div class="pub-title">Contribution of plastic and microplastic to global climate change and their conjoining impacts on the environment. <em>Sharma S., Sharma V., Chatterjee S.</em></div>
+        <div class="pub-journal">Science of The Total Environment, 875: 162627</div>
+      </div>
+      <div class="pub-item show" data-era="2020">
+        <div class="pub-year-tag">2023</div>
+        <div class="pub-title">Thin Cell Layer Tissue Culture Technology with Emphasis on Tree Species. <em>Sharma V., Magotra T. et al.</em></div>
+        <div class="pub-journal">Forests, 14(6): 1212</div>
+      </div>
+      <!-- 2021 -->
+      <div class="pub-item show" data-era="2020">
+        <div class="pub-year-tag">2021</div>
+        <div class="pub-title">Microplastics in the Mediterranean Sea: Sources, Pollution intensity, Sea Health, and regulatory policies. <em>Sharma S., Sharma V., Chatterjee S.</em></div>
+        <div class="pub-journal">Frontiers in Marine Science, 8: 2296</div>
+      </div>
+      <!-- Early -->
+      <div class="pub-item show" data-era="early">
+        <div class="pub-year-tag">2018</div>
+        <div class="pub-title">Elicitor Mediated Enhanced Caulogenesis and Reduced Contamination During Micropropagation in Ocimum Sanctum L. <em>Sharma V., Kumari K., Chaudhary P., Sharma S.</em></div>
+        <div class="pub-journal">Research Journal of Biotechnology, 13(10): 92–97</div>
+      </div>
+      <div class="pub-item show" data-era="early">
+        <div class="pub-year-tag">2016</div>
+        <div class="pub-title">Precursor mediated enhanced eugenol production in Ocimum Sanctum L. through tissue culture methodologies and quantitative estimation through HPLC. <em>Sharma V., Wani S.R., Chaudhary P.</em></div>
+        <div class="pub-journal">Journal of Essential Oil Bearing Plants, 19(1): 241–246</div>
+      </div>
+      <div class="pub-item show" data-era="early">
+        <div class="pub-year-tag">2015</div>
+        <div class="pub-title">Enhancement of in vitro growth of Swertia chirayita co-cultured with plant growth promoting rhizobacteria. <em>Sharma V., Kamal B., Srivastava N. et al.</em></div>
+        <div class="pub-journal">Plant Cell, Tissue and Organ Culture. DOI: 10.1007/s11240-014-0696-9</div>
+      </div>
+      <div class="pub-item show" data-era="early">
+        <div class="pub-year-tag">2014</div>
+        <div class="pub-title">Enhanced in vitro Caulogenesis and Quantitative Estimation of Aloin through HPLC in Aloe vera. <em>Sharma V., Singh I., Chaudhary P.</em></div>
+        <div class="pub-journal">Israel Journal of Plant Sciences</div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:2rem;">
+      <a href="https://scholar.google.com/citations?user=LJ-yWXgAAAAJ&hl=hi" target="_blank" class="btn-primary" style="display:inline-block;">View All on Google Scholar →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PATENTS -->
+<section id="patents">
+  <div class="reveal">
+    <p class="section-label">06 — Intellectual Property</p>
+    <h2 class="section-heading">Patents &amp; <em>Copyrights</em></h2>
+  </div>
+  <div class="patent-grid reveal">
+    <div class="patent-card">
+      <div class="patent-type">Patent</div>
+      <div class="patent-title">Method for enhancing Cordycepin content in Cordyceps militaris through solid state cultivation on different substrates</div>
+      <span class="patent-status">Published</span>
+    </div>
+    <div class="patent-card">
+      <div class="patent-type">Patent</div>
+      <div class="patent-title">Biodegradable seedling bag from biopolymers and Aloe vera rind production method thereof</div>
+      <span class="patent-status">Published</span>
+    </div>
+    <div class="patent-card">
+      <div class="patent-type">Patent</div>
+      <div class="patent-title">A novel Aloe vera based antimicrobial edible packaging film and process thereof</div>
+      <span class="patent-status">Published</span>
+    </div>
+    <div class="patent-card">
+      <div class="patent-type">Patent</div>
+      <div class="patent-title">Method for cultivation of Cordyceps militaris using different grain substrates</div>
+      <span class="patent-status">Published</span>
+    </div>
+    <div class="patent-card">
+      <div class="patent-type">Patent</div>
+      <div class="patent-title">Method for preparing functional mushroom</div>
+      <span class="patent-status">Published</span>
+    </div>
+    <div class="patent-card">
+      <div class="patent-type">Copyright</div>
+      <div class="patent-title">Plant based traditional knowledge of the Gaddi and Sippi tribes of District Doda, UT of J&amp;K, India</div>
+      <span class="patent-status">Published</span>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK CHAPTERS -->
+<section id="books">
+  <div class="reveal">
+    <p class="section-label">07 — Book Chapters</p>
+    <h2 class="section-heading">Book Chapters &amp; <em>Editorship</em></h2>
+  </div>
+  <div class="book-list reveal">
+    <div class="book-item">
+      <div class="book-num">01</div>
+      <div class="book-body">
+        <div class="book-title">Kumar N., <strong>Sharma V.</strong> et al. — Micropropagation and biomass production of true-to-type Stevia rebaudiana Bertoni. In: <em>Protocols for micropropagation and secondary metabolite analysis of medicinal plants</em>, pp. 113–123.</div>
+        <div class="book-publisher">Springer–Humana, 2nd Edition, 2016</div>
+      </div>
+    </div>
+    <div class="book-item">
+      <div class="book-num">02</div>
+      <div class="book-body">
+        <div class="book-title">Vijay Singh, Vikrant Jaryan, <strong>Vikas Sharma</strong> et al. — Swertia chirayita. In: <em>Himalayan Medicinal Plants — Advances in Botany, Production &amp; Research</em>, pp. 223–242.</div>
+        <div class="book-publisher">Academic Press (Elsevier), ISBN: 978-0-12-823151-7, 2021</div>
+      </div>
+    </div>
+    <div class="book-item">
+      <div class="book-num">03</div>
+      <div class="book-body">
+        <div class="book-title">Indu Sharma, …, <strong>Vikas Sharma</strong> et al. — Withania Somnifera. In: <em>Himalayan Medicinal Plants — Advances in Botany, Production &amp; Research</em>, pp. 273–310.</div>
+        <div class="book-publisher">Academic Press (Elsevier), ISBN: 978-0-12-823151-7, 2021</div>
+      </div>
+    </div>
+    <div class="book-item">
+      <div class="book-num">04</div>
+      <div class="book-body">
+        <div class="book-title">Chandoliya R., <strong>Sharma V.</strong> et al. — Role of microbial oxidative enzymes in biological control of plant pathogens. In: <em>Microbial Oxidative Enzymes: Biotechnological Applications</em>, p. 129.</div>
+        <div class="book-publisher">2023</div>
+      </div>
+    </div>
+    <div class="book-item">
+      <div class="book-num">05</div>
+      <div class="book-body">
+        <div class="book-title">Chandoliya R., Patial A., …, <strong>Sharma V.</strong>, Joshi R. — Challenges, Advancements, and Opportunities in Genome Editing: A Medicinal Plant Perspective. In: <em>Ethnopharmacology and Omics Advances in Medicinal Plants</em>, Vol. 2.</div>
+        <div class="book-publisher">Springer, 2024 · DOI: 10.1007/978-981-97-4292-9_18</div>
+      </div>
+    </div>
+    <div class="book-item">
+      <div class="book-num">06</div>
+      <div class="book-body">
+        <div class="book-title"><strong>Editor</strong> — Rhizomicrobiome in Sustainable Agriculture and Environment.</div>
+        <div class="book-publisher">Elsevier, 2024 · ISBN: 9780443236914</div>
+      </div>
+    </div>
+    <div class="book-item">
+      <div class="book-num">+10</div>
+      <div class="book-body">
+        <div class="book-title">Additional book chapters submitted and currently under review in international peer-reviewed edited volumes.</div>
+        <div class="book-publisher">In Press</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <p class="section-label">08 — Contact</p>
+    <h2 class="section-heading" style="color:var(--cream)">Get In <em>Touch</em></h2>
+  </div>
+  <div class="contact-grid reveal">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div class="contact-detail">
+          <div class="contact-label">Email (Official)</div>
+          <div class="contact-value"><a href="mailto:vikas.25269@lpu.co.in">vikas.25269@lpu.co.in</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div class="contact-detail">
+          <div class="contact-label">Email (Personal)</div>
+          <div class="contact-value"><a href="mailto:biotech_vikas@rediffmail.com">biotech_vikas@rediffmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div class="contact-detail">
+          <div class="contact-label">Phone / WhatsApp</div>
+          <div class="contact-value">+91-9816825974</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🏛️</div>
+        <div class="contact-detail">
+          <div class="contact-label">Institution</div>
+          <div class="contact-value">Department of Biotechnology &amp; Biosciences,<br>Lovely Professional University,<br>Jalandhar, Punjab – 144001, India</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💼</div>
+        <div class="contact-detail">
+          <div class="contact-label">Academic Profiles</div>
+          <div class="contact-value">
+            <a href="https://www.linkedin.com/in/dr-vikas-sharma-02855121/" target="_blank">LinkedIn</a> &nbsp;·&nbsp;
+            <a href="https://www.scopus.com/authid/detail.uri?authorId=57226656637" target="_blank">Scopus</a> &nbsp;·&nbsp;
+            <a href="https://scholar.google.com/citations?user=LJ-yWXgAAAAJ&hl=hi" target="_blank">Google Scholar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="collab-box">
+      <h3>Open to Collaboration</h3>
+      <p>Dr. Sharma welcomes collaboration proposals from researchers, institutions, and industry partners in the following domains. Active national and international collaborations are ongoing with CSIR, ICAR, and overseas universities.</p>
+      <div class="collab-tags">
+        <span class="collab-tag">Plant Tissue Culture</span>
+        <span class="collab-tag">Medicinal Plants</span>
+        <span class="collab-tag">Biopolymers / PHA</span>
+        <span class="collab-tag">Ethnobotany</span>
+        <span class="collab-tag">Environmental Biotech</span>
+        <span class="collab-tag">Nanotechnology</span>
+        <span class="collab-tag">Genome Editing</span>
+        <span class="collab-tag">PhD Supervision</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-text">© 2025 Dr. Vikas Sharma · Professor, Biotechnology &amp; Biosciences · LPU Jalandhar</p>
+  <p class="footer-text">
+    <a href="https://www.linkedin.com/in/dr-vikas-sharma-02855121/" target="_blank">LinkedIn</a> &nbsp;·&nbsp;
+    <a href="https://scholar.google.com/citations?user=LJ-yWXgAAAAJ&hl=hi" target="_blank">Google Scholar</a> &nbsp;·&nbsp;
+    <a href="https://www.scopus.com/authid/detail.uri?authorId=57226656637" target="_blank">Scopus</a>
+  </p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Publication filter
+  function filterPubs(era, btn) {
+    document.querySelectorAll('.pub-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.pub-item').forEach(item => {
+      if (era === 'all' || item.dataset.era === era) item.classList.add('show');
+      else item.classList.remove('show');
+    });
+  }
+</script>
+</body>
+</html>
